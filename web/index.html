@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WC 2026 Predictor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <div class="mark">26</div>
+        <div>
+          <h1>WC 2026 Predictor</h1>
+          <p id="runMeta">Loading...</p>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" aria-label="Simulation mode">
+        <button class="tab active" data-mode="live">Live</button>
+        <button class="tab" data-mode="pretournament">Pre</button>
+      </nav>
+
+      <label class="search-box">
+        <span>Search</span>
+        <input id="teamSearch" type="search" placeholder="Team name" autocomplete="off" />
+      </label>
+
+      <div class="metric-stack">
+        <div>
+          <span>Teams</span>
+          <strong id="teamCount">0</strong>
+        </div>
+        <div>
+          <span>Top Winner</span>
+          <strong id="topTeam">-</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <section class="topline">
+        <div>
+          <h2>Simulation Board</h2>
+          <p id="modeLabel">Live-updated probabilities</p>
+        </div>
+        <button id="refreshBtn" class="icon-button" title="Refresh data" aria-label="Refresh data">?</button>
+      </section>
+
+      <section class="leader-grid" id="leaderGrid"></section>
+
+      <section class="content-grid">
+        <div class="panel table-panel">
+          <div class="panel-head">
+            <h3>Teams</h3>
+            <select id="sortSelect" aria-label="Sort teams">
+              <option value="winner_pct">Winner</option>
+              <option value="final_pct">Final</option>
+              <option value="sf_pct">Semi-final</option>
+              <option value="qf_pct">Quarter-final</option>
+              <option value="r16_pct">Round of 16</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Team</th>
+                  <th>R32</th>
+                  <th>R16</th>
+                  <th>QF</th>
+                  <th>SF</th>
+                  <th>Final</th>
+                  <th>Win</th>
+                </tr>
+              </thead>
+              <tbody id="teamTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel detail-panel">
+          <div class="panel-head">
+            <h3 id="selectedTeam">Team Detail</h3>
+          </div>
+          <div id="stageBars" class="stage-bars"></div>
+          <div class="delta-box">
+            <span>Live vs pre-tournament</span>
+            <strong id="deltaValue">-</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel predictions-panel">
+        <div class="panel-head">
+          <h3>Upcoming Matches</h3>
+        </div>
+        <div id="predictionsList" class="prediction-list"></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

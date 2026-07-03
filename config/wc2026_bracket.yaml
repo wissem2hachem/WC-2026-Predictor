@@ -1,0 +1,206 @@
+# WC 2026 Tournament Bracket Configuration
+# ==========================================
+# 48 teams | 12 groups of 4 | Hosted by USA, Canada, Mexico
+# Format: Top 2 per group + 8 best 3rd-place teams → R32 (32 teams)
+# Then: R32 → R16 → QF → SF → 3rd Place Match → Final
+#
+# Groups auto-reconstructed from results.csv (verified against live data)
+# Knockout bracket: R32 matches inferred from group completion order
+
+tournament:
+  name: "FIFA World Cup 2026"
+  hosts: ["United States", "Canada", "Mexico"]
+  start_date: "2026-06-11"
+  final_date: "2026-07-19"
+  total_teams: 48
+  groups: 12
+  teams_per_group: 4
+  teams_advancing_from_groups: 32  # top 2 each group (24) + 8 best 3rd place
+  neutral_venue: true  # treat all WC matches as neutral
+
+groups:
+  - name: "A"
+    teams:
+      - Argentina
+      - Austria
+      - Algeria
+      - Jordan
+
+  - name: "B"
+    teams:
+      - United States
+      - Turkey
+      - Australia
+      - Paraguay
+
+  - name: "C"
+    teams:
+      - Belgium
+      - Iran
+      - New Zealand
+      - Egypt
+
+  - name: "D"
+    teams:
+      - Canada
+      - Switzerland
+      - Bosnia and Herzegovina
+      - Qatar
+
+  - name: "E"
+    teams:
+      - Brazil
+      - Morocco
+      - Scotland
+      - Haiti
+
+  - name: "F"
+    teams:
+      - Spain
+      - Uruguay
+      - Saudi Arabia
+      - Cape Verde
+
+  - name: "G"
+    teams:
+      - Portugal
+      - Colombia
+      - DR Congo
+      - Uzbekistan
+
+  - name: "H"
+    teams:
+      - England
+      - Croatia
+      - Ghana
+      - Panama
+
+  - name: "I"
+    teams:
+      - Germany
+      - Ivory Coast
+      - Ecuador
+      - Curaçao
+
+  - name: "J"
+    teams:
+      - Mexico
+      - South Korea
+      - Czech Republic
+      - South Africa
+
+  - name: "K"
+    teams:
+      - France
+      - Norway
+      - Senegal
+      - Iraq
+
+  - name: "L"
+    teams:
+      - Netherlands
+      - Japan
+      - Sweden
+      - Tunisia
+
+# Round of 32 — first round of knockouts
+# Pairing follows FIFA seeding convention (1A vs best3, 2A vs 2nd qualified, etc.)
+# Actual R32 matchups being played June 29 onwards (partially known)
+knockout:
+  r32:
+    known_results:
+      - home: Brazil
+        away: Japan
+        home_score: 2
+        away_score: 1
+        winner: Brazil
+      - home: Germany
+        away: Paraguay
+        home_score: 1
+        away_score: 1
+        winner: Paraguay  # won on penalties
+      - home: Netherlands
+        away: Morocco
+        home_score: 1
+        away_score: 1
+        winner: Morocco   # won on penalties
+      - home: Ivory Coast
+        away: Norway
+        home_score: 1
+        away_score: 2
+        winner: Norway
+      - home: France
+        away: Sweden
+        home_score: 3
+        away_score: 0
+        winner: France
+      - home: Mexico
+        away: Ecuador
+        home_score: 2
+        away_score: 0
+        winner: Mexico
+      - home: England
+        away: DR Congo
+        home_score: 2
+        away_score: 1
+        winner: England
+      - home: Belgium
+        away: Senegal
+        home_score: 3
+        away_score: 2
+        winner: Belgium
+      - home: United States
+        away: Bosnia and Herzegovina
+        home_score: 2
+        away_score: 0
+        winner: United States
+    scheduled:
+      - home: Spain
+        away: Austria
+        date: "2026-07-02"
+      - home: Portugal
+        away: Croatia
+        date: "2026-07-02"
+      - home: Switzerland
+        away: Algeria
+        date: "2026-07-02"
+      - home: Australia
+        away: Egypt
+        date: "2026-07-03"
+      - home: Argentina
+        away: Cape Verde
+        date: "2026-07-03"
+      - home: Colombia
+        away: Ghana
+        date: "2026-07-03"
+      - home: Canada
+        away: Morocco
+        date: "2026-07-04"
+      - home: Paraguay
+        away: France
+        date: "2026-07-04"
+      - home: Brazil
+        away: Norway
+        date: "2026-07-05"
+      - home: Mexico
+        away: England
+        date: "2026-07-05"
+      - home: United States
+        away: Belgium
+        date: "2026-07-06"
+
+advancement_rules:
+  group_stage:
+    top_2_advance: true
+    best_third_place_count: 8
+    tiebreakers:
+      - points
+      - goal_difference
+      - goals_for
+      - head_to_head
+      - fair_play
+
+shootout:
+  # Penalty shootout used for all knockout draws (extra time simplified to 90 min)
+  use_historical_rates: true  # from shootouts.csv
+  default_rate: 0.50         # fallback for teams with no shootout history
